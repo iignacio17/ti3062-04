@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario de activos TI · TI3062-04</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #182733; background: #f1f4f6; font: 1rem/1.55 system-ui, sans-serif; }
+    header { background: #172e40; color: white; }
+    .wrap { width: min(100% - 2rem, 68rem); margin: auto; }
+    header .wrap { padding-block: 1.4rem; }
+    header p, h1 { margin: 0; }
+    h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+    main { padding-block: 1.25rem; }
+    .forms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+    section { padding: 1rem; background: white; border: 1px solid #cad4db; border-radius: .45rem; }
+    h2 { margin-top: 0; font-size: 1.2rem; }
+    form > div { margin-bottom: .7rem; }
+    label { display: block; }
+    input, select { display: block; width: 100%; border: 1px solid #768895; padding: .45rem; }
+    input, select, button { font: inherit; border-radius: .25rem; }
+    button { background: #22496a; color: white; border: 0; padding: .55rem .85rem; }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #196491; outline-offset: 3px; }
+    .errorlist { color: #982927; padding-inline-start: 1.25rem; }
+    .registry { margin-top: 1rem; }
+    .scroll { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; text-align: left; }
+    th, td { padding: .55rem; border-bottom: 1px solid #dce4ea; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p>TI3062-04 · Aplicación del caso</p>
+      <h1>Inventario de activos TI</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="forms">
+      <section aria-labelledby="titulo-categoria">
+        <h2 id="titulo-categoria">Registrar categoría</h2>
+        <form method="post">
+          {% csrf_token %}
+          {{ category_form.as_div }}
+          <button name="accion" value="categoria" type="submit">Guardar categoría</button>
+        </form>
+      </section>
+      <section aria-labelledby="titulo-activo">
+        <h2 id="titulo-activo">Registrar activo</h2>
+        {% if has_categories %}
+          <form method="post">
+            {% csrf_token %}
+            {{ asset_form.as_div }}
+            <button name="accion" value="activo" type="submit">Guardar activo</button>
+          </form>
+        {% else %}
+          <p>Crea una categoría para registrar el primer activo.</p>
+        {% endif %}
+      </section>
+    </div>
+    <section class="registry" aria-labelledby="titulo-registro">
+      <h2 id="titulo-registro">Activos registrados</h2>
+      <div class="scroll" role="region" aria-label="Tabla de activos" tabindex="0">
+        <table>
+          <thead><tr>
+            <th scope="col">Código</th><th scope="col">Activo</th><th scope="col">Categoría</th>
+            <th scope="col">Ubicación</th><th scope="col">Registro</th>
+          </tr></thead>
+          <tbody>
+            {% for asset in assets %}
+              <tr><td>{{ asset.codigo }}</td><td>{{ asset.nombre }}</td><td>{{ asset.categoria }}</td>
+                <td>{{ asset.ubicacion }}</td><td>{{ asset.registrado|date:"d-m-Y H:i" }}</td></tr>
+            {% empty %}
+              <tr><td colspan="5">Todavía no hay activos registrados.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

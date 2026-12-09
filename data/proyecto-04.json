@@ -1,0 +1,340 @@
+{
+  "proyecto": {
+    "asignatura": "TI3062",
+    "numeroLista": "04",
+    "sede": "INACAP La Serena",
+    "fechaEntrega": "2026-12-09"
+  },
+  "hitos": [
+    {
+      "id": "hito-01",
+      "nombre": "Diseño y planificación",
+      "descripcion": "Definir la problemática, los requerimientos, las alternativas cloud y los controles previstos.",
+      "inicio": "2026-12-07",
+      "fecha": "2026-12-07"
+    },
+    {
+      "id": "hito-02",
+      "nombre": "Implementación",
+      "descripcion": "Preparar el sistema de gestión e implementar la aplicación del caso y los controles de infraestructura.",
+      "inicio": "2026-12-07",
+      "fecha": "2026-12-09"
+    },
+    {
+      "id": "hito-03",
+      "nombre": "Validación y entrega",
+      "descripcion": "Verificar las pruebas y el informe, respaldar los datos y preparar la publicación y defensa.",
+      "inicio": "2026-12-09",
+      "fecha": "2026-12-09"
+    }
+  ],
+  "tareas": [
+    {
+      "id": "tarea-01",
+      "hitoId": "hito-01",
+      "nombre": "Definir el problema y el alcance",
+      "descripcion": "Describir el caso, los actores, los procesos afectados, las necesidades y las características clave.",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "rol": "Administración",
+      "inicio": "2026-12-07",
+      "termino": "2026-12-07",
+      "dependencia": "",
+      "estado": "pendiente"
+    },
+    {
+      "id": "tarea-02",
+      "hitoId": "hito-01",
+      "nombre": "Registrar requerimientos",
+      "descripcion": "Definir cuatro RF y cuatro RNF como mínimo, incluyendo seguridad, disponibilidad y rendimiento.",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "rol": "Desarrollo",
+      "inicio": "2026-12-07",
+      "termino": "2026-12-07",
+      "dependencia": "tarea-01",
+      "estado": "pendiente"
+    },
+    {
+      "id": "tarea-03",
+      "hitoId": "hito-01",
+      "nombre": "Comparar proveedores cloud",
+      "descripcion": "Comparar AWS con otro proveedor, documentar las estimaciones oficiales y justificar la selección frente a los RF y RNF.",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "rol": "Administración",
+      "inicio": "2026-12-07",
+      "termino": "2026-12-07",
+      "dependencia": "tarea-02",
+      "estado": "pendiente"
+    },
+    {
+      "id": "tarea-04",
+      "hitoId": "hito-01",
+      "nombre": "Vincular controles NIST",
+      "descripcion": "Vincular al menos tres controles con los riesgos, componentes, capas y requerimientos que correspondan.",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "rol": "Auditoría",
+      "inicio": "2026-12-07",
+      "termino": "2026-12-07",
+      "dependencia": "tarea-02",
+      "estado": "pendiente"
+    },
+    {
+      "id": "tarea-05",
+      "hitoId": "hito-02",
+      "nombre": "Verificar el sistema de gestión",
+      "descripcion": "Comprobar indicadores automáticos, formularios dinámicos, persistencia local y recuperación del proyecto mediante JSON.",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "rol": "Desarrollo",
+      "inicio": "2026-12-07",
+      "termino": "2026-12-08",
+      "dependencia": "tarea-02",
+      "estado": "pendiente"
+    },
+    {
+      "id": "tarea-06",
+      "hitoId": "hito-02",
+      "nombre": "Implementar la red del caso",
+      "descripcion": "Preparar la VPC, las subredes, las dos EC2 y los Security Groups de TI3062-04. Registrar la evidencia en la bitácora.",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "rol": "Administración",
+      "inicio": "2026-12-08",
+      "termino": "2026-12-08",
+      "dependencia": "tarea-03",
+      "estado": "pendiente"
+    },
+    {
+      "id": "tarea-07",
+      "hitoId": "hito-02",
+      "nombre": "Desplegar la aplicación y la base de datos",
+      "descripcion": "Verificar el registro y listado de inventario usando PostgreSQL en la instancia privada y una cuenta exclusiva de la aplicación.",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "rol": "Desarrollo",
+      "inicio": "2026-12-08",
+      "termino": "2026-12-08",
+      "dependencia": "tarea-06",
+      "estado": "pendiente"
+    },
+    {
+      "id": "tarea-08",
+      "hitoId": "hito-02",
+      "nombre": "Aplicar endurecimiento y respaldos",
+      "descripcion": "Documentar los controles de las instancias, los respaldos cifrados, los snapshots y la prueba de restauración.",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "rol": "Administración",
+      "inicio": "2026-12-08",
+      "termino": "2026-12-09",
+      "dependencia": "tarea-07",
+      "estado": "pendiente"
+    },
+    {
+      "id": "tarea-09",
+      "hitoId": "hito-03",
+      "nombre": "Ejecutar las pruebas y documentar el cierre",
+      "descripcion": "Registrar P1 a P4, evidencias, hallazgos, análisis CIA, riesgos residuales, Gobierno TI y mejoras.",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "rol": "Auditoría",
+      "inicio": "2026-12-09",
+      "termino": "2026-12-09",
+      "dependencia": "tarea-08",
+      "estado": "pendiente"
+    },
+    {
+      "id": "tarea-10",
+      "hitoId": "hito-03",
+      "nombre": "Preparar publicación y defensa",
+      "descripcion": "Revisar el historial GitHub, publicar en Cloudflare Pages, comprobar el JSON final y ensayar la regeneración del PDF.",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "rol": "Administración",
+      "inicio": "2026-12-09",
+      "termino": "2026-12-09",
+      "dependencia": "tarea-09",
+      "estado": "pendiente"
+    }
+  ],
+  "problematica": {
+    "contexto": "El proyecto aborda un caso académico de inventario de activos TI para una unidad de soporte. Cuando el equipo registra activos en planillas dispersas, le cuesta mantener un catálogo común y consultar la categoría y ubicación de cada equipo. Se propone una aplicación web con una base de datos central para registrar y consultar los activos.",
+    "actores": "Soporte TI registra las categorías y los activos y consulta su ubicación. Administración mantiene la aplicación, gestiona el acceso a PostgreSQL y ejecuta los respaldos. Auditoría revisa la integridad de los registros, las evidencias de acceso y los resultados de las pruebas.",
+    "procesos": "Alta de categorías de inventario, alta de activos, detección de códigos duplicados, consulta de activos por su categoría y ubicación en el listado, y recuperación del inventario ante una pérdida de datos.",
+    "necesidades": "Consolidar el inventario, asignar una categoría a cada activo, evitar códigos duplicados, proteger la base de datos y recuperar los registros mediante un respaldo probado.",
+    "caracteristicas": [
+      "Registro y consulta de activos",
+      "Datos relacionados",
+      "Segmentación de red",
+      "Respaldo y restauración"
+    ],
+    "dependencias": "La aplicación Django depende de PostgreSQL y de la conectividad privada entre web-04 y bd-04. La recuperación depende del respaldo diario y de que el volumen cifrado esté disponible para respaldar y restaurar.",
+    "limitaciones": "El despliegue usa dos EC2 en AWS Academy. La base de datos permanece en una subred privada sin salida a Internet en el estado final. Las restricciones del laboratorio para administrar IAM, CloudTrail y cifrado EBS condicionan el uso de controles de sistema operativo. Una sola instancia de base de datos implica interrupción del servicio mientras se recupera."
+  },
+  "requerimientos": [
+    {
+      "id": "rf-01",
+      "codigo": "RF-01",
+      "nombre": "Registrar categorías",
+      "categoria": "Funcional",
+      "descripcion": "Permitir crear una categoría con un nombre obligatorio y único. Al guardar una categoría válida, debe quedar disponible para asignarla a un activo."
+    },
+    {
+      "id": "rf-02",
+      "codigo": "RF-02",
+      "nombre": "Registrar activos con categoría",
+      "categoria": "Funcional",
+      "descripcion": "Permitir registrar un activo con código de inventario, nombre, ubicación y una categoría existente. Los datos se deben guardar en PostgreSQL y conservar al recargar la página."
+    },
+    {
+      "id": "rf-03",
+      "codigo": "RF-03",
+      "nombre": "Consultar el listado de activos",
+      "categoria": "Funcional",
+      "descripcion": "Mostrar los activos guardados en PostgreSQL con código, nombre, categoría y ubicación. Un activo registrado correctamente debe aparecer al volver al listado."
+    },
+    {
+      "id": "rf-04",
+      "codigo": "RF-04",
+      "nombre": "Evitar códigos de activo duplicados",
+      "categoria": "Funcional",
+      "descripcion": "Rechazar un segundo registro con un código de inventario existente, informar el error en el formulario y conservar un único registro para ese código."
+    },
+    {
+      "id": "rnf-01",
+      "codigo": "RNF-01",
+      "nombre": "Restringir la conectividad de PostgreSQL",
+      "categoria": "Seguridad",
+      "descripcion": "La EC2 bd-04 carece de IP pública y la entrada TCP 5432 en su Security Group referencia únicamente a sg-web-04. Verificar la configuración y una conexión exitosa desde web-04."
+    },
+    {
+      "id": "rnf-02",
+      "codigo": "RNF-02",
+      "nombre": "Aplicar mínimo privilegio en la base de datos",
+      "categoria": "Seguridad",
+      "descripcion": "Usar una cuenta exclusiva de la aplicación con privilegios de conexión y operación limitados a ti3062_04 y a los objetos que necesita para registrar y listar datos. Verificar las operaciones permitidas y el rechazo de una operación administrativa con dicha cuenta."
+    },
+    {
+      "id": "rnf-03",
+      "codigo": "RNF-03",
+      "nombre": "Respaldar y recuperar el inventario",
+      "categoria": "Disponibilidad",
+      "descripcion": "Ejecutar un respaldo lógico diario automatizado de PostgreSQL y almacenarlo en /respaldos sobre el volumen cifrado. Probar una restauración y comprobar que recupera las categorías y los activos del conjunto respaldado."
+    },
+    {
+      "id": "rnf-04",
+      "codigo": "RNF-04",
+      "nombre": "Tiempo de respuesta del listado",
+      "categoria": "Rendimiento",
+      "descripcion": "Como meta de prueba para el caso académico, obtener un tiempo total de respuesta de hasta 2 segundos en al menos 9 de 10 solicitudes al listado web, con 100 activos de prueba y un solo cliente. Registrar las condiciones de medición y los tiempos obtenidos."
+    }
+  ],
+  "alternativasCloud": [
+    {
+      "id": "cloud-aws",
+      "nombre": "AWS",
+      "servicios": [
+        "Amazon EC2",
+        "Amazon VPC",
+        "Security Groups",
+        "Amazon EBS"
+      ],
+      "medidas": [
+        "Segmentación de red",
+        "Mínimo privilegio",
+        "Cifrado en reposo",
+        "MFA",
+        "Auditoría"
+      ],
+      "estrategia": "Una zona",
+      "seguridad": "VPC con una subred pública para Django y una privada para PostgreSQL. Seguridad de red por Security Groups y firewall de host. Acceso administrativo con SSH y MFA. Cuenta PostgreSQL de aplicación con permisos específicos y respaldos en LUKS.",
+      "disponibilidad": "Dos EC2 en una zona para el laboratorio, con respaldo lógico diario, restauración probada y snapshots. Una falla de la única EC2 de base de datos interrumpe el servicio hasta la recuperación.",
+      "costo": "26.51 USD",
+      "fuente": "https://calculator.aws/",
+      "supuestos": "Estimación preliminar de lista en us-east-1. Dos EC2 Linux t3.micro bajo demanda a USD 0,0104/h durante 730 horas cada una (USD 15,18), dos discos de sistema y uno de respaldo gp3 de 32 GiB cada uno a USD 0,08 por GiB-mes (USD 7,68) y una IPv4 pública a USD 0,005/h (USD 3,65). Excluye impuestos, tráfico, snapshots, NAT temporal y cargos por uso variable o créditos de CPU. Sin créditos de AWS Academy.",
+      "beneficios": "Usa los servicios, nombres y evidencias exigidos por la pauta. Permite aislar PostgreSQL y autorizar el tráfico del grupo web sin depender de un rango de red completo.",
+      "limitaciones": "El laboratorio restringe la administración de IAM, CloudTrail y cifrado EBS. La operación de PostgreSQL, respaldo y recuperación queda a cargo del estudiante. La capacidad de 1 GiB por instancia es una hipótesis para medir.",
+      "riesgos": "Una falla de instancia o zona puede interrumpir el servicio. El agotamiento de recursos o la configuración incorrecta del acceso puede impedir las operaciones del inventario.",
+      "observaciones": "Estimación de referencia. Falta reproducir el escenario y guardar el resultado de AWS Pricing Calculator. Referencias unitarias: https://aws.amazon.com/ebs/pricing/ y https://aws.amazon.com/vpc/pricing/."
+    },
+    {
+      "id": "cloud-azure",
+      "nombre": "Microsoft Azure",
+      "servicios": [
+        "Azure Virtual Machines",
+        "Azure Virtual Network",
+        "Network Security Groups",
+        "Azure Managed Disks"
+      ],
+      "medidas": [
+        "Segmentación de red",
+        "Mínimo privilegio",
+        "Cifrado en reposo",
+        "MFA",
+        "Auditoría"
+      ],
+      "estrategia": "Una zona",
+      "seguridad": "Azure Virtual Network con una subred web y una de base de datos sin IP pública. Network Security Groups y grupos de seguridad de aplicaciones para segmentar. SSH con MFA a nivel de host, cuenta PostgreSQL limitada y respaldos cifrados.",
+      "disponibilidad": "Dos VM Linux en una zona con discos administrados LRS. La recuperación se apoya en respaldos diarios y snapshots. La arquitectura mantiene un único servidor web y uno de base de datos.",
+      "costo": "26.03 USD",
+      "fuente": "https://azure.microsoft.com/en-us/pricing/calculator/",
+      "supuestos": "Estimación preliminar para East US 2. Dos VM Linux Standard_B1s de pago por uso a USD 0,0104/h durante 730 horas cada una (USD 15,18), tres discos Standard SSD E4 LRS de 32 GiB presupuestados a USD 2,40 cada uno (USD 7,20) y una IPv4 pública estándar presupuestada a USD 0,005/h (USD 3,65). Excluye impuestos, tráfico, transacciones de disco, snapshots y servicios temporales. Tarifas de disco e IP sujetas a confirmación regional.",
+      "beneficios": "La misma aplicación Django y PostgreSQL puede ejecutarse en Linux con segmentación equivalente. Permite comparar una arquitectura de dos VM sin agregar servicios administrados al escenario.",
+      "limitaciones": "Requiere otra suscripción y adaptar la configuración de redes, reglas y evidencias. Los perfiles t3.micro y B1s tienen la misma RAM, pero distinta cantidad de vCPU y políticas de ráfaga.",
+      "riesgos": "Una regla de red demasiado amplia puede exponer la base de datos. Los cargos de operaciones de disco y la capacidad de CPU disponible pueden afectar el presupuesto y las mediciones.",
+      "observaciones": "Estimación de referencia. Falta reproducir el escenario y guardar el resultado de Azure Pricing Calculator. Referencias: https://azure.microsoft.com/en-us/pricing/details/managed-disks/ y https://azure.microsoft.com/en-us/pricing/details/ip-addresses/."
+    }
+  ],
+  "controles": [
+    {
+      "id": "nist-sc-7",
+      "codigo": "SC-7",
+      "nombre": "Protección de límites",
+      "componente": "PostgreSQL en bd-04",
+      "riesgo": "Conexiones a PostgreSQL desde orígenes ajenos al servidor web.",
+      "punto": "Security Group sg-bd-04 y firewall de bd-04",
+      "capa": "Red",
+      "requisito": "RNF-01",
+      "justificacion": "Autorizar el puerto de PostgreSQL desde el grupo web y conservar la instancia privada sin IP pública. Verificar reglas, alcance desde el exterior y conexión desde web-04 mediante P2 y P3.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "nist-ac-6",
+      "codigo": "AC-6",
+      "nombre": "Mínimo privilegio",
+      "componente": "Cuenta de servicio de Django en PostgreSQL",
+      "riesgo": "Lectura o modificación de objetos ajenos al inventario o uso de privilegios de administración tras comprometer las credenciales de la aplicación.",
+      "punto": "Rol de aplicación y permisos sobre ti3062_04",
+      "capa": "Identidad",
+      "requisito": "RNF-02",
+      "justificacion": "Conceder solo los permisos que usa el inventario para registrar y listar. Comprobar una conexión con la cuenta exclusiva y el rechazo de una operación administrativa.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "nist-cp-9",
+      "codigo": "CP-9",
+      "nombre": "Respaldo del sistema",
+      "componente": "Datos del inventario en PostgreSQL",
+      "riesgo": "Pérdida de categorías y activos por daño, borrado o fallo de la instancia.",
+      "punto": "Respaldo diario y almacenamiento en /respaldos",
+      "capa": "Aplicación",
+      "requisito": "RNF-03",
+      "justificacion": "Automatizar el respaldo lógico diario, almacenarlo en el volumen cifrado y comprobar que una restauración recupera el conjunto de datos esperado. Adjuntar resultados a la bitácora.",
+      "estado": "pendiente"
+    }
+  ],
+  "bitacora": [],
+  "pruebas": [],
+  "hallazgos": [],
+  "analisisCIA": {},
+  "riesgosResiduales": [],
+  "gobiernoTI": {},
+  "mejoras": [],
+  "seleccionCloud": {
+    "proveedor": "AWS",
+    "requisitos": [
+      "RF-01",
+      "RF-02",
+      "RF-03",
+      "RF-04",
+      "RNF-01",
+      "RNF-02",
+      "RNF-03",
+      "RNF-04"
+    ],
+    "justificacion": "Se selecciona AWS por la exigencia de AWS Academy y porque EC2 permite ejecutar Django y PostgreSQL para registrar categorías y activos, listar el inventario y hacer cumplir la unicidad del código (RF-01 a RF-04). La subred privada y los Security Groups sustentan RNF-01. La cuenta exclusiva de PostgreSQL sustenta RNF-02. El respaldo periódico y la restauración permiten comprobar RNF-03. La capacidad se debe confirmar midiendo el listado para RNF-04. Desde Gobierno TI, la operación asigna responsables para acceso, monitoreo, continuidad y respaldo, con trazabilidad en bitácora. Azure es una alternativa técnicamente viable con costos base cercanos. El costo preliminar no determina la selección."
+  }
+}

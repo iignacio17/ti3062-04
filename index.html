@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema Web de Gestión · TI3062-04</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/form-controls.js" defer></script>
+  <script src="js/report-modules.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="#panel">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><strong>Operaciones TI</strong><small>Sistema de gestión del proyecto</small></span>
+      </a>
+      <p class="project-id"><strong>TI3062-04</strong><span>INACAP La Serena</span></p>
+    </div>
+  </header>
+  <div class="wrap layout">
+    <nav aria-label="Módulos del proyecto">
+      <p class="nav-label">Gestión del proyecto</p>
+      <a href="#panel" aria-current="location">Panel de resumen</a>
+      <a href="#planificacion">Planificación</a>
+      <a href="#problematica">Problemática y requerimientos</a>
+      <a href="#cloud">Análisis cloud</a>
+      <p class="nav-label">Seguridad y operación</p>
+      <a href="#controles">Controles NIST</a>
+      <a href="#bitacora">Bitácora</a>
+      <a href="#validacion">Validación y cierre</a>
+      <p class="nav-label">Entrega</p>
+      <a href="#documento">Documento técnico</a>
+      <a href="#datos">Datos del proyecto</a>
+    </nav>
+    <main id="contenido" tabindex="-1">
+      <section id="panel" aria-labelledby="titulo-panel">
+        <div class="dashboard-header">
+          <h1 id="titulo-panel">Panel de resumen</h1>
+          <p id="estado-datos" role="status">Cargando los datos del proyecto…</p>
+          <a href="#planificacion">Ir a planificación <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="metrics dashboard-metrics">
+          <div><dt>Avance de tareas</dt><dd id="avance">—</dd></div>
+          <div><dt>Tareas pendientes</dt><dd id="pendientes">—</dd></div>
+          <div><dt>Tareas en curso</dt><dd id="en-curso">—</dd></div>
+          <div><dt>Tareas completadas</dt><dd id="completadas">—</dd></div>
+          <div><dt>Controles implementados</dt><dd id="implementados">—</dd></div>
+          <div><dt>Pruebas aprobadas</dt><dd id="aprobadas">—</dd></div>
+          <div><dt>Pruebas fallidas</dt><dd id="fallidas">—</dd></div>
+          <div><dt>Riesgos residuales</dt><dd id="riesgos">—</dd></div>
+        </dl>
+        <noscript><p>Activa JavaScript para cargar los indicadores.</p></noscript>
+      </section>
+      <section id="planificacion" aria-labelledby="titulo-planificacion" hidden>
+        <h1 id="titulo-planificacion">Planificación</h1>
+        <p id="mensaje-plan" role="status"></p>
+        <div id="editor-plan" hidden>
+          <dl class="metrics" id="resumen-plan">
+            <div><dt>Hitos registrados (mínimo 3)</dt><dd id="total-hitos"></dd></div>
+            <div><dt>Tareas registradas (mínimo 10)</dt><dd id="total-tareas"></dd></div>
+            <div><dt>Avance de tareas</dt><dd id="avance-plan"></dd></div>
+          </dl>
+          <h2>Hitos</h2>
+          <form id="form-hito">
+            <div class="fields">
+              <label>Nombre del hito <input name="nombre" required></label>
+              <label>Inicio del hito <input name="inicio" type="date" required></label>
+              <label>Término del hito <input name="fecha" type="date" required></label>
+              <label class="wide-field">Descripción del hito <textarea name="descripcion" rows="3" required></textarea></label>
+            </div>
+            <button type="submit">Guardar hito</button>
+            <button type="reset" hidden>Cancelar edición</button>
+          </form>
+          <ul id="lista-hitos"></ul>
+          <h2>Tareas</h2>
+          <form id="form-tarea">
+            <div class="fields">
+              <label>Nombre de la tarea <input name="nombre" required></label>
+              <label>Hito relacionado <select name="hitoId" required></select></label>
+              <label>Responsable <input name="responsable" required></label>
+              <label>Rol
+                <select name="rol" required>
+                  <option>Administración</option><option>Desarrollo</option><option>Auditoría</option>
+                </select>
+              </label>
+              <label>Inicio <input name="inicio" type="date" required></label>
+              <label>Término <input name="termino" type="date" required></label>
+              <label>Depende de <select name="dependencia"></select></label>
+              <label>Estado
+                <select name="estado" required>
+                  <option value="pendiente">Pendiente</option>
+                  <option value="en curso">En curso</option>
+                  <option value="completada">Completada</option>
+                </select>
+              </label>
+              <label class="wide-field">Descripción de la tarea <textarea name="descripcion" rows="3" required></textarea></label>
+            </div>
+            <button type="submit">Guardar tarea</button>
+            <button type="reset" hidden>Cancelar edición</button>
+          </form>
+          <div class="table-scroll" role="region" aria-label="Cronograma de tareas" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Tarea</th><th scope="col">Descripción</th><th scope="col">Hito</th>
+                  <th scope="col">Responsable</th><th scope="col">Rol</th>
+                  <th scope="col">Inicio</th><th scope="col">Término</th><th scope="col">Dependencia</th>
+                  <th scope="col">Estado</th><th scope="col">Acciones</th></tr>
+              </thead>
+              <tbody id="lista-tareas"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="problematica" aria-labelledby="titulo-problematica" hidden>
+        <h1 id="titulo-problematica">Problemática y requerimientos</h1>
+        <p id="mensaje-problema" role="status"></p>
+        <div id="editor-problema" hidden>
+          <h2>Descripción del caso</h2>
+          <form id="form-problema">
+            <div class="fields">
+              <label class="wide-field">Contexto
+                <textarea name="contexto" rows="4" placeholder="Describe dónde ocurre el problema y cómo se trabaja hoy." required></textarea>
+              </label>
+              <label>Actores e impacto
+                <textarea name="actores" rows="3" placeholder="Quiénes participan y cómo les afecta el problema." required></textarea>
+              </label>
+              <label>Procesos afectados
+                <textarea name="procesos" rows="3" placeholder="Qué actividades se ven afectadas." required></textarea>
+              </label>
+              <label>Necesidades críticas
+                <textarea name="necesidades" rows="3" placeholder="Qué debe resolver el sistema." required></textarea>
+              </label>
+              <div id="opciones-caracteristicas" class="wide-field"></div>
+              <label>Dependencias del caso
+                <textarea name="dependencias" rows="3" placeholder="Qué servicios, datos o personas necesita el proyecto." required></textarea>
+              </label>
+              <label>Limitaciones del caso
+                <textarea name="limitaciones" rows="3" placeholder="Qué restricciones condicionan el diseño." required></textarea>
+              </label>
+            </div>
+            <button type="submit">Guardar problemática</button>
+          </form>
+          <h2>Requerimientos</h2>
+          <p id="resumen-requisitos"></p>
+          <form id="form-requisito">
+            <div class="fields">
+              <label>Código (RF-01 o RNF-01) <input name="codigo" pattern="RN?F-[0-9]{2}" required></label>
+              <label>Nombre <input name="nombre" required></label>
+              <label>Categoría
+                <select name="categoria" required>
+                  <option value="Funcional">Funcional</option>
+                  <option value="Seguridad">Seguridad</option>
+                  <option value="Disponibilidad">Disponibilidad</option>
+                  <option value="Rendimiento">Rendimiento</option>
+                  <option value="Otro no funcional">Otro no funcional</option>
+                </select>
+              </label>
+              <label class="wide-field">Descripción <textarea name="descripcion" rows="3" required></textarea></label>
+            </div>
+            <button type="submit">Guardar requerimiento</button>
+            <button type="reset" hidden>Cancelar edición</button>
+          </form>
+          <div class="table-scroll" role="region" aria-label="Requerimientos registrados" tabindex="0">
+            <table>
+              <thead><tr><th scope="col">Código</th><th scope="col">Nombre</th><th scope="col">Categoría</th>
+                <th scope="col">Descripción</th><th scope="col">Acciones</th></tr></thead>
+              <tbody id="lista-requisitos"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="cloud" aria-labelledby="titulo-cloud" hidden>
+        <h1 id="titulo-cloud">Análisis cloud</h1>
+        <h2>Comparación de proveedores</h2>
+        <div id="comparacion-cloud" class="table-scroll" role="region" aria-label="Comparación de proveedores" tabindex="0"></div>
+      </section>
+      <section id="controles" aria-labelledby="titulo-controles" hidden>
+        <h1 id="titulo-controles">Controles NIST</h1>
+      </section>
+      <section id="bitacora" aria-labelledby="titulo-bitacora" hidden>
+        <h1 id="titulo-bitacora">Bitácora</h1>
+      </section>
+      <section id="validacion" aria-labelledby="titulo-validacion" hidden>
+        <h1 id="titulo-validacion">Validación y cierre</h1>
+      </section>
+      <section id="documento" aria-labelledby="titulo-documento" hidden>
+        <h1 id="titulo-documento">Documento técnico</h1>
+        <p>Genera el informe con los datos guardados y elige Guardar como PDF en el diálogo de impresión.</p>
+        <button type="button" id="generar-informe" disabled>Generar informe PDF</button>
+      </section>
+      <section id="datos" class="project-data" aria-labelledby="titulo-datos" hidden>
+        <h1 id="titulo-datos">Datos del proyecto</h1>
+        <button type="button" id="exportar" disabled>Exportar JSON</button>
+        <label for="importar">Importar JSON y reemplazar los datos</label>
+        <input id="importar" type="file" accept=".json,application/json" disabled>
+        <p id="mensaje-proyecto" role="status"></p>
+      </section>
+    </main>
+  </div>
+  <article id="informe-impresion" hidden></article>
+</body>
+</html>
