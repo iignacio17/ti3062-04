@@ -336,5 +336,10 @@
       "RNF-04"
     ],
     "justificacion": "Se selecciona AWS por la exigencia de AWS Academy y porque EC2 permite ejecutar Django y PostgreSQL para registrar categorías y activos, listar el inventario y hacer cumplir la unicidad del código (RF-01 a RF-04). La subred privada y los Security Groups sustentan RNF-01. La cuenta exclusiva de PostgreSQL sustenta RNF-02. El respaldo periódico y la restauración permiten comprobar RNF-03. La capacidad se debe confirmar midiendo el listado para RNF-04. Desde Gobierno TI, la operación asigna responsables para acceso, monitoreo, continuidad y respaldo, con trazabilidad en bitácora. Azure es una alternativa técnicamente viable con costos base cercanos. El costo preliminar no determina la selección."
+  },
+  "portada": {
+    "estudiante": "Pablo Ignacio Barraza Rojas",
+    "urlSistema": "https://ti3062-04.pages.dev/",
+    "urlRepositorio": "https://github.com/iignacio17/ti3062-04"
   }
 }

@@ -3,7 +3,7 @@
 Aplicación web para planificar, documentar y generar el informe técnico del proyecto de inventario de activos TI de la Evaluación 4 de TI3062 en INACAP La Serena.
 
 - **Autor:** Pablo Ignacio Barraza Rojas, número de lista 04.
-- **Publicación:** pendiente. Dirección prevista: `https://ti3062-04.pages.dev/`.
+- **Publicación:** [ti3062-04.pages.dev](https://ti3062-04.pages.dev/).
 
 ## Uso local
 
