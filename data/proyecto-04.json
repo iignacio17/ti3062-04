@@ -292,7 +292,7 @@
       "nombre": "Protección de límites",
       "componente": "PostgreSQL en bd-04",
       "riesgo": "Conexiones a PostgreSQL desde orígenes ajenos al servidor web.",
-      "punto": "Security Group sg-bd-04 y firewall de bd-04",
+      "punto": "Security Group bd-04 y firewall de la instancia bd-04",
       "capa": "Red",
       "requisito": "RNF-01",
       "justificacion": "Autorizar el puerto de PostgreSQL desde el grupo web y conservar la instancia privada sin IP pública. Verificar reglas, alcance desde el exterior y conexión desde web-04 mediante P2 y P3.",
@@ -359,6 +359,12 @@
       "estado": "implementado"
     }
   ],
+  "implementacion": {
+    "topologia": "VPC-04 (10.4.0.0/16) en Norte de Virginia. La subred pública 10.4.1.0/24 aloja web-04 (10.4.1.53), con ruta por el Internet Gateway. Nginx recibe HTTP y lo entrega a Gunicorn/Django. La subred privada 10.4.2.0/24 aloja bd-04 (10.4.2.64), sin IP pública ni ruta a Internet en su tabla de rutas. Django se conecta a PostgreSQL por 5432 con el rol exclusivo inv_app_04 sobre ti3062_04.",
+    "grupos": "Los grupos asignados se llaman web-04 y bd-04. El acceso público de la aplicación se comprobó por HTTP (TCP 80). El SSH de web-04 se restringe a la IP administrativa. PostgreSQL de bd-04 recibe tráfico del Security Group web-04. Como segunda barrera, UFW limita los puertos 22 y 5432 de bd-04 a 10.4.1.53 y aplica denegación por defecto al tráfico entrante.",
+    "endurecimiento": "Tres roles funcionales con llaves ED25519, directorios de grupo y permisos específicos de sudo. SSH rechaza root y autenticación por contraseña, exige TOTP al rol administrador y restringe el salto desde web-04 a 10.4.2.64:22. Se verificaron accesos y rechazos en las pruebas P5 a P7. Auditd registra la ejecución de sudo y los cambios de identidad y configuración.",
+    "disponibilidad": "IMDSv2 confirmó ambas instancias en us-east-1a. Se eligió una sola zona para el laboratorio para mantener comunicación interna simple y evitar transferencia entre zonas. El servicio conserva un punto único de falla en PostgreSQL. Cron genera un respaldo diario en /respaldos sobre LUKS2. Se comprobó la restauración en una base separada y se documentaron instantáneas de los volúmenes de ambas instancias."
+  },
   "bitacora": [
     {
       "id": "recuperacion-postgresql-04",
@@ -549,6 +555,7 @@
       "obtenido": "Los dos métodos de acceso fueron rechazados en web-04 y bd-04. En ambas instancias sshd confirmó PermitRootLogin no y PasswordAuthentication no.",
       "evidencia": "evidencias/ssh-endurecimiento-04.txt",
       "control": "AC-6",
+      "verificacion": "Los ajustes efectivos y los intentos rechazados demuestran que SSH bloquea el acceso directo como root y la autenticación por contraseña en ambas instancias.",
       "estado": "aprobada"
     },
     {
@@ -560,6 +567,7 @@
       "obtenido": "web-04 y bd-04 devolvieron código 255 y Permission denied (keyboard-interactive), después de presentar la llave administrativa.",
       "evidencia": "evidencias/totp-ssh-04.txt",
       "control": "IA-2(1)",
+      "verificacion": "Se rechazó la llave sola en los dos servidores. Los registros de SSH también muestran un acceso exitoso de admin04 con llave y TOTP en cada uno.",
       "estado": "aprobada"
     },
     {
@@ -571,6 +579,7 @@
       "obtenido": "Sudo denegó el comando en ambos hosts. Los eventos 716 (bd-04) y 766 (web-04) identifican auditor04, el comando y la clave de auditoría uso_sudo_04.",
       "evidencia": "evidencias/sudo-auditd-04.txt",
       "control": "AC-6",
+      "verificacion": "El rol auditor puede consultar la auditoría, pero el intento de ejecutar id como root fue rechazado y quedó trazable en auditd.",
       "estado": "aprobada"
     },
     {
