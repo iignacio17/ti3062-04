@@ -1,0 +1,13 @@
+web-04
+2026-12-10T04:39:50+00:00
+IMDS local-ipv4: 10.4.1.53
+IMDS public-ipv4: HTTP 200
+10.4.2.64:5432 - accepting connections
+bd-04
+2026-12-10T04:39:53+00:00
+IMDS local-ipv4: 10.4.2.64
+IMDS public-ipv4: HTTP 404
+Linux: sin IPv6 de alcance global
+Desde Windows hacia web-04:80: HTTP 200.
+Desde Windows hacia web-04:5432: sin conexión TCP tras 4 s.
+Alcance: verificación de aislamiento y contraste con el servidor público. bd-04 carece de dirección pública para el escaneo externo literal; no se ejecutó nmap contra bd-04.

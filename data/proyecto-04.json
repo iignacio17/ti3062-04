@@ -487,6 +487,16 @@
       "descripcion": "SSH rechazó la cuenta ubuntu en ambos hosts. Se verificó que dev04 y auditor04 acceden a bd-04 mediante web-04 y que admin04 sigue necesitando TOTP.",
       "evidencia": "evidencias/cierre-ssh-04.txt",
       "referencia": "AC-6"
+    },
+    {
+      "id": "aislamiento-bd-04",
+      "nombre": "Verificación del aislamiento de PostgreSQL desde Internet",
+      "fecha": "2026-12-10",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "configuracion": "Comparación del recurso public-ipv4 de IMDSv2 en web-04 y bd-04, ip -6 address en bd-04, pg_isready desde web-04 y conexión TCP desde un cliente externo.",
+      "descripcion": "web-04 respondió HTTP 200 en el recurso public-ipv4 y bd-04 respondió 404. bd-04 solo tiene la IPv4 privada 10.4.2.64 y carece de IPv6 de alcance global. PostgreSQL respondió desde web-04. Desde Windows se alcanzó el HTTP de web-04 y su puerto 5432 no aceptó conexión. El escaneo externo literal de bd-04 no se ejecutó porque la instancia carece de dirección pública.",
+      "evidencia": "evidencias/p2-aislamiento-bd-04.txt",
+      "referencia": "SC-7"
     }
   ],
   "pruebas": [
@@ -515,7 +525,7 @@
       "obtenido": "inv_app_04 conectó a ti3062_04 desde 10.4.1.53 y consultó el activo TI04-2A270026. INSERT permitido, DELETE y CREATE denegados por los privilegios configurados.",
       "evidencia": "evidencias/p3-postgresql.txt",
       "control": "AC-6",
-      "verificacion": "Se confirmó el mínimo privilegio de la cuenta Django y el origen privado desde web-04. La prueba de alcance exterior se documenta en P2.",
+      "verificacion": "Se confirmó el mínimo privilegio de la cuenta Django y el origen privado desde web-04. La verificación complementaria de aislamiento exterior se documenta en la bitácora y en el hallazgo P2.",
       "estado": "aprobada"
     },
     {
@@ -589,7 +599,7 @@
       "id": "hallazgo-p2-ipv4-04",
       "nombre": "bd-04 carece de IPv4 pública",
       "tipo": "Comportamiento esperado",
-      "impacto": "La consola EC2 muestra bd-04 sin IPv4 pública (evidencias/p2-ec2-bd-04.jpg). Se documentó el aislamiento observado; queda pendiente el escaneo externo literal indicado en P2.",
+      "impacto": "La consola EC2 y una consulta de IMDSv2 coinciden en que bd-04 no tiene IPv4 pública. También se comprobó la ausencia de IPv6 de alcance global y la conectividad de PostgreSQL dentro de la VPC. El resultado esperado de aislamiento está documentado en evidencias/p2-ec2-bd-04.jpg y evidencias/p2-aislamiento-bd-04.txt. No hubo un destino público de bd-04 para ejecutar el escaneo literal solicitado.",
       "requisito": "RNF-01",
       "control": "SC-7"
     }
