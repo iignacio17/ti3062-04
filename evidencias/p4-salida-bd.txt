@@ -1,0 +1,9 @@
+bd-04
+2026-12-09T22:36:12Z
+lo               UNKNOWN        127.0.0.1/8 
+ens5             UP             10.4.2.64/24 metric 100 
+Prueba directa HTTPS con destino 1.1.1.1, sin proxy ni DNS:
+HTTP 000
+Código de salida de curl: 28
+RESULTADO: conexión externa bloqueada
+curl: (28) Connection timed out after 6002 milliseconds

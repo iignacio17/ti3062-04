@@ -1,0 +1,32 @@
+web-04
+Result=success
+active
+-a always,exit -F arch=b64 -S execve,execveat -F path=/usr/lib/cargo/bin/sudo -F key=uso_sudo_04
+-w /etc/passwd -p wa -k identidades_04
+-w /etc/group -p wa -k identidades_04
+-w /etc/sudoers -p wa -k permisos_sudo_04
+-w /etc/sudoers.d -p wa -k permisos_sudo_04
+-w /etc/ssh/sshd_config -p wa -k configuracion_ssh_04
+-w /etc/ssh/sshd_config.d -p wa -k configuracion_ssh_04
+-w /usr/sbin/sshd -p x -k ejecucion_ssh_04
+bd-04
+Result=success
+active
+-a always,exit -F arch=b64 -S execve,execveat -F path=/usr/lib/cargo/bin/sudo -F key=uso_sudo_04
+-w /etc/passwd -p wa -k identidades_04
+-w /etc/group -p wa -k identidades_04
+-w /etc/sudoers -p wa -k permisos_sudo_04
+-w /etc/sudoers.d -p wa -k permisos_sudo_04
+-w /etc/ssh/sshd_config -p wa -k configuracion_ssh_04
+-w /etc/ssh/sshd_config.d -p wa -k configuracion_ssh_04
+-w /usr/sbin/sshd -p x -k ejecucion_ssh_04
+web-04
+type=SYSCALL msg=audit(1796857569.384:582): arch=c000003e syscall=59 success=yes exit=0 items=2 ppid=6053 pid=6104 auid=1000 uid=1000 gid=1000 euid=0 suid=0 fsuid=0 egid=1000 sgid=1000 fsgid=1000 tty=(none) ses=50 comm="sudo" exe="/usr/lib/cargo/bin/sudo" subj=unconfined key="uso_sudo_04" ARCH=x86_64 SYSCALL=execve AUID="ubuntu" UID="ubuntu" GID="ubuntu" EUID="root" SUID="root" FSUID="root" EGID="ubuntu" SGID="ubuntu" FSGID="ubuntu"
+type=SYSCALL msg=audit(1796857574.861:601): arch=c000003e syscall=59 success=yes exit=0 items=2 ppid=6211 pid=6213 auid=1000 uid=1000 gid=1000 euid=0 suid=0 fsuid=0 egid=1000 sgid=1000 fsgid=1000 tty=(none) ses=53 comm="sudo" exe="/usr/lib/cargo/bin/sudo" subj=unconfined key="uso_sudo_04" ARCH=x86_64 SYSCALL=execve AUID="ubuntu" UID="ubuntu" GID="ubuntu" EUID="root" SUID="root" FSUID="root" EGID="ubuntu" SGID="ubuntu" FSGID="ubuntu"
+Accepted publickey for ubuntu from [origen omitido] port 54439 ssh2: RSA [huella omitida]
+pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)
+bd-04
+type=SYSCALL msg=audit(1796857571.808:559): arch=c000003e syscall=59 success=yes exit=0 items=2 ppid=8891 pid=8943 auid=1000 uid=1000 gid=1000 euid=0 suid=0 fsuid=0 egid=1000 sgid=1000 fsgid=1000 tty=(none) ses=33 comm="sudo" exe="/usr/lib/cargo/bin/sudo" subj=unconfined key="uso_sudo_04" ARCH=x86_64 SYSCALL=execve AUID="ubuntu" UID="ubuntu" GID="ubuntu" EUID="root" SUID="root" FSUID="root" EGID="ubuntu" SGID="ubuntu" FSGID="ubuntu"
+type=SYSCALL msg=audit(1796857576.653:571): arch=c000003e syscall=59 success=yes exit=0 items=2 ppid=9000 pid=9002 auid=1000 uid=1000 gid=1000 euid=0 suid=0 fsuid=0 egid=1000 sgid=1000 fsgid=1000 tty=(none) ses=35 comm="sudo" exe="/usr/lib/cargo/bin/sudo" subj=unconfined key="uso_sudo_04" ARCH=x86_64 SYSCALL=execve AUID="ubuntu" UID="ubuntu" GID="ubuntu" EUID="root" SUID="root" FSUID="root" EGID="ubuntu" SGID="ubuntu" FSGID="ubuntu"
+Accepted publickey for ubuntu from [origen omitido] port 38892 ssh2: RSA [huella omitida]
+pam_unix(sshd:session): session opened for user ubuntu(uid=1000) by ubuntu(uid=0)

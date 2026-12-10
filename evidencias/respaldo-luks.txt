@@ -1,0 +1,15 @@
+bd-04
+/dev/mapper/respaldos04 is active and is in use.
+  type:    LUKS2
+  cipher:  aes-xts-plain64
+  keysize: 512 [bits]
+  key location: keyring
+  device:  /dev/nvme1n1
+  sector size:  512 [bytes]
+  offset:  32768 [512-byte units] (16777216 [bytes])
+  size:    16744448 [512-byte units] (8573157376 [bytes])
+  mode:    read/write
+/dev/mapper/respaldos04 /respaldos ext4
+active
+0 5 * * * root /usr/local/sbin/ti3062-backup-04 >>/var/log/ti3062-backup-04.log 2>&1
+000007a7b5fcc51c3c5c438fd94d93e9575a5ac6ed9769f0af83479946f78f0d  /respaldos/ti3062_04-20261209T225044Z.dump

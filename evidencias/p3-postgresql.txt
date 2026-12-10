@@ -1,0 +1,17 @@
+web-04
+600 root:root /etc/ti3062-04.env
+ current_user | current_database | inet_server_addr | inet_client_addr 
+--------------+------------------+------------------+------------------
+ inv_app_04   | ti3062_04        | 10.4.2.64        | 10.4.1.53
+(1 row)
+
+    codigo     |              categoria              
+---------------+-------------------------------------
+ TI04-2A270026 | Equipos de validacion TI04-2A270026
+(1 row)
+
+ puede_insertar | puede_borrar | puede_crear 
+----------------+--------------+-------------
+ t              | f            | f
+(1 row)
+

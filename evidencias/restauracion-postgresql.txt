@@ -1,0 +1,14 @@
+bd-04
+/respaldos/ti3062_04-20261209T225044Z.dump: OK
+P8: crypto_LUKS detectado en el disco; dispositivo descifrado y archivo de respaldo inaccesibles con el volumen cerrado.
+/dev/mapper/respaldos04 /respaldos ext4
+/respaldos/ti3062_04-20261209T225044Z.dump: OK
+Original (categorías|activos|activo TI04-2A270026 presente): 1|1|t
+Restauración (categorías|activos|activo TI04-2A270026 presente): 1|1|t
+    codigo     |              categoria              
+---------------+-------------------------------------
+ TI04-2A270026 | Equipos de validacion TI04-2A270026
+(1 row)
+
+active
+active

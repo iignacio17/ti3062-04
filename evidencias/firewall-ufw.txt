@@ -1,0 +1,45 @@
+bd-04
+Status: inactive
+Rules updated
+Rules updated
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Firewall is active and enabled on system startup
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    10.4.1.53                 
+5432/tcp                   ALLOW IN    10.4.1.53                 
+
+bd-04
+active
+web-04
+Status: inactive
+Rules updated
+Rules updated
+Rules updated (v6)
+Rules updated
+Rules updated (v6)
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Firewall is active and enabled on system startup
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    [IP-admin]            
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+web-04
+10.4.2.64:5432 - accepting connections
+HTTP 200
