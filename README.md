@@ -5,6 +5,12 @@ Aplicación web para planificar, documentar y generar el informe técnico del pr
 - **Autor:** Pablo Ignacio Barraza Rojas, número de lista 04.
 - **Publicación:** [ti3062-04.pages.dev](https://ti3062-04.pages.dev/).
 
+## Inventario desplegado en AWS
+
+Inicia el laboratorio de AWS Academy y abre la consola EC2 en Norte de Virginia. Cuando `web-04` esté en ejecución, copia su IPv4 pública y abre `http://IP_PUBLICA/` para usar el inventario. La dirección puede cambiar al detener y volver a iniciar la instancia. El servicio web obtiene la IPv4 vigente mediante IMDSv2 al arrancar, usando el [script de arranque](aplicacion-caso/arranque_ec2.py).
+
+La instancia `bd-04` aloja PostgreSQL en la subred privada. Django inserta y consulta los registros a través de la VPC. Para revisar las evidencias y generar el informe técnico, abre la publicación de Cloudflare Pages.
+
 ## Uso local
 
 Desde la carpeta del proyecto, ejecuta `python -m http.server 8000 --bind 127.0.0.1` y abre [el sistema local](http://127.0.0.1:8000/). El navegador carga los datos por HTTP.
