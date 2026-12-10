@@ -1,0 +1,44 @@
+bd-04
+maxauthtries 3
+maxsessions 4
+clientaliveinterval 300
+clientalivecountmax 2
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+allowgroups administracion04
+allowgroups desarrollo04
+allowgroups auditoria04
+allowgroups ubuntu
+bd-04
+ubuntu
+bd-04
+admin04
+bd-04
+dev04
+bd-04
+auditor04
+web-04
+maxauthtries 3
+maxsessions 4
+clientaliveinterval 300
+clientalivecountmax 2
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+allowgroups administracion04
+allowgroups desarrollo04
+allowgroups auditoria04
+allowgroups ubuntu
+web-04
+ubuntu
+web-04
+admin04
+web-04
+dev04
+web-04
+auditor04
+bd-04 | root | publickey | root@10.4.2.64: Permission denied (publickey).
+bd-04 | admin04 | password | admin04@10.4.2.64: Permission denied (publickey).
+web-04 | root | publickey | root@34.206.1.143: Permission denied (publickey).
+web-04 | admin04 | password | admin04@34.206.1.143: Permission denied (publickey).

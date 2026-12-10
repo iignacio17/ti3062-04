@@ -1,0 +1,32 @@
+bd-04
+Registro: propietario=admin04 modo=400
+admin04 | authenticationmethods publickey,keyboard-interactive:pam | kbdinteractiveauthentication yes
+dev04 | authenticationmethods any | kbdinteractiveauthentication no
+auditor04 | authenticationmethods any | kbdinteractiveauthentication no
+ubuntu | authenticationmethods any | kbdinteractiveauthentication no
+active
+bd-04
+ubuntu
+web-04
+Registro: propietario=admin04 modo=400
+admin04 | authenticationmethods publickey,keyboard-interactive:pam | kbdinteractiveauthentication yes
+dev04 | authenticationmethods any | kbdinteractiveauthentication no
+auditor04 | authenticationmethods any | kbdinteractiveauthentication no
+ubuntu | authenticationmethods any | kbdinteractiveauthentication no
+active
+web-04
+ubuntu
+web-04 | admin04 solo llave | exit=255 | admin04@34.206.1.143: Permission denied (keyboard-interactive).
+web-04
+dev04
+web-04
+auditor04
+bd-04 | admin04 solo llave | exit=255 | admin04@10.4.2.64: Permission denied (keyboard-interactive).
+bd-04
+dev04
+bd-04
+auditor04
+web-04
+Dec 10 04:29:43 web-04 sshd-session[5399]: Accepted keyboard-interactive/pam for admin04 desde cliente validado ssh2
+bd-04
+Dec 10 04:29:52 bd-04 sshd-session[5083]: Accepted keyboard-interactive/pam for admin04 desde cliente validado ssh2

@@ -1,0 +1,4 @@
+bd-04
+msg=audit(1796874992.304:716): auid=1003 (auditor04) clave=uso_sudo_04 comando=sudo -n /usr/bin/id -u
+web-04
+msg=audit(1796874895.553:766): auid=1003 (auditor04) clave=uso_sudo_04 comando=sudo -n /usr/bin/id -u

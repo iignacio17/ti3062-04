@@ -39,7 +39,7 @@
       "inicio": "2026-12-07",
       "termino": "2026-12-07",
       "dependencia": "",
-      "estado": "pendiente"
+      "estado": "completada"
     },
     {
       "id": "tarea-02",
@@ -51,7 +51,7 @@
       "inicio": "2026-12-07",
       "termino": "2026-12-07",
       "dependencia": "tarea-01",
-      "estado": "pendiente"
+      "estado": "completada"
     },
     {
       "id": "tarea-03",
@@ -63,7 +63,7 @@
       "inicio": "2026-12-07",
       "termino": "2026-12-07",
       "dependencia": "tarea-02",
-      "estado": "pendiente"
+      "estado": "en curso"
     },
     {
       "id": "tarea-04",
@@ -75,7 +75,7 @@
       "inicio": "2026-12-07",
       "termino": "2026-12-07",
       "dependencia": "tarea-02",
-      "estado": "pendiente"
+      "estado": "completada"
     },
     {
       "id": "tarea-05",
@@ -87,7 +87,7 @@
       "inicio": "2026-12-07",
       "termino": "2026-12-08",
       "dependencia": "tarea-02",
-      "estado": "pendiente"
+      "estado": "completada"
     },
     {
       "id": "tarea-06",
@@ -99,7 +99,7 @@
       "inicio": "2026-12-08",
       "termino": "2026-12-08",
       "dependencia": "tarea-03",
-      "estado": "pendiente"
+      "estado": "completada"
     },
     {
       "id": "tarea-07",
@@ -111,7 +111,7 @@
       "inicio": "2026-12-08",
       "termino": "2026-12-08",
       "dependencia": "tarea-06",
-      "estado": "pendiente"
+      "estado": "completada"
     },
     {
       "id": "tarea-08",
@@ -123,7 +123,7 @@
       "inicio": "2026-12-08",
       "termino": "2026-12-09",
       "dependencia": "tarea-07",
-      "estado": "pendiente"
+      "estado": "completada"
     },
     {
       "id": "tarea-09",
@@ -135,7 +135,7 @@
       "inicio": "2026-12-09",
       "termino": "2026-12-09",
       "dependencia": "tarea-08",
-      "estado": "pendiente"
+      "estado": "en curso"
     },
     {
       "id": "tarea-10",
@@ -147,7 +147,7 @@
       "inicio": "2026-12-09",
       "termino": "2026-12-09",
       "dependencia": "tarea-09",
-      "estado": "pendiente"
+      "estado": "en curso"
     }
   ],
   "problematica": {
@@ -220,6 +220,13 @@
       "nombre": "Tiempo de respuesta del listado",
       "categoria": "Rendimiento",
       "descripcion": "Como meta de prueba para el caso académico, obtener un tiempo total de respuesta de hasta 2 segundos en al menos 9 de 10 solicitudes al listado web, con 100 activos de prueba y un solo cliente. Registrar las condiciones de medición y los tiempos obtenidos."
+    },
+    {
+      "id": "rnf-05",
+      "codigo": "RNF-05",
+      "nombre": "Requerir MFA para el acceso administrativo",
+      "categoria": "Seguridad",
+      "descripcion": "El grupo administracion04 debe autenticarse por SSH con una llave ED25519 y un código TOTP en web-04 y bd-04."
     }
   ],
   "alternativasCloud": [
@@ -338,6 +345,18 @@
       "requisito": "RNF-02",
       "justificacion": "Se definieron eventos de uso de sudo, cambios en cuentas y permisos, configuración SSH e inicio de sesiones. Se comprobaron eventos de ejecución de sudo-rs y accesos SSH en ambas EC2.",
       "estado": "implementado"
+    },
+    {
+      "id": "nist-ia-2-1",
+      "codigo": "IA-2(1)",
+      "nombre": "Autenticación multifactor para cuentas privilegiadas",
+      "componente": "SSH en web-04 y bd-04",
+      "riesgo": "Acceso administrativo mediante una llave privada comprometida.",
+      "punto": "Grupo administracion04 en OpenSSH y módulo TOTP de PAM",
+      "capa": "Identidad",
+      "requisito": "RNF-05",
+      "justificacion": "La sesión administrativa requiere llave ED25519 y TOTP. La prueba P6 comprueba el rechazo al presentar solo la llave.",
+      "estado": "implementado"
     }
   ],
   "bitacora": [
@@ -428,6 +447,46 @@
       "descripcion": "La carga de reglas terminó correctamente en web-04 y bd-04. Se verificó un evento auditado de sudo-rs y una sesión SSH aceptada en cada host. También quedaron cargadas las reglas para passwd, grupos, sudoers y configuración de SSH.",
       "evidencia": "evidencias/auditoria-verificada-04.txt",
       "referencia": "AU-2"
+    },
+    {
+      "id": "identidades-linux-04",
+      "nombre": "Cuentas funcionales y permisos por área",
+      "fecha": "2026-12-10",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "configuracion": "Tres grupos funcionales con sufijo 04, llaves ED25519, directorios por grupo con modo 2770 y política /etc/sudoers.d/40-ti3062-04 validada con visudo.",
+      "descripcion": "Las cuentas admin04, dev04 y auditor04 iniciaron sesión en web-04 y bd-04. Desarrollo puede consultar la aplicación o PostgreSQL, según el host. Auditoría puede consultar registros y reglas.",
+      "evidencia": "evidencias/identidades-04.txt",
+      "referencia": "AC-6"
+    },
+    {
+      "id": "ssh-linux-04",
+      "nombre": "Endurecimiento de SSH en ambas EC2",
+      "fecha": "2026-12-10",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "configuracion": "/etc/ssh/sshd_config.d/00-ti3062-04.conf: root y contraseña deshabilitados, 3 intentos, 4 sesiones, ClientAliveInterval 300, ClientAliveCountMax 2 y AllowGroups.",
+      "descripcion": "Se validó la sintaxis con sshd -t, se recargó el servicio y se probaron sesiones nuevas en ambos equipos. Se comprobó el rechazo de root y de autenticación por contraseña.",
+      "evidencia": "evidencias/ssh-endurecimiento-04.txt",
+      "referencia": "AC-6"
+    },
+    {
+      "id": "totp-linux-04",
+      "nombre": "Segundo factor TOTP para el grupo administrador",
+      "fecha": "2026-12-10",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "configuracion": "Match Group administracion04 en /etc/ssh/sshd_config con AuthenticationMethods publickey,keyboard-interactive:pam. Módulo pam_google_authenticator.so en /etc/pam.d/sshd.",
+      "descripcion": "Se validó la configuración efectiva con sshd -T -C para cada usuario. P6 confirmó que la llave sola no inicia sesión en ninguna instancia. Los registros de OpenSSH confirmaron un acceso con llave y TOTP para admin04 en web-04 y bd-04.",
+      "evidencia": "evidencias/totp-ssh-04.txt",
+      "referencia": "IA-2(1)"
+    },
+    {
+      "id": "cierre-ssh-04",
+      "nombre": "Retiro del acceso SSH temporal y salto privado restringido",
+      "fecha": "2026-12-10",
+      "responsable": "Pablo Ignacio Barraza Rojas",
+      "configuracion": "AllowGroups conserva los tres grupos funcionales. En web-04 el reenvío local solo se habilita para esos grupos y PermitOpen lo limita a 10.4.2.64:22. En bd-04 el reenvío TCP está deshabilitado.",
+      "descripcion": "SSH rechazó la cuenta ubuntu en ambos hosts. Se verificó que dev04 y auditor04 acceden a bd-04 mediante web-04 y que admin04 sigue necesitando TOTP.",
+      "evidencia": "evidencias/cierre-ssh-04.txt",
+      "referencia": "AC-6"
     }
   ],
   "pruebas": [
@@ -472,6 +531,39 @@
       "estado": "aprobada"
     },
     {
+      "id": "prueba-p5",
+      "codigo": "P5",
+      "nombre": "Rechazo de SSH como root o por contraseña",
+      "comando": "ssh -o BatchMode=yes -o PreferredAuthentications=publickey root@HOST true; ssh -o BatchMode=yes -o PreferredAuthentications=password admin04@HOST true; sudo sshd -T",
+      "esperado": "Rechazo de SSH como root y de una conexión que solicita autenticación por contraseña.",
+      "obtenido": "Los dos métodos de acceso fueron rechazados en web-04 y bd-04. En ambas instancias sshd confirmó PermitRootLogin no y PasswordAuthentication no.",
+      "evidencia": "evidencias/ssh-endurecimiento-04.txt",
+      "control": "AC-6",
+      "estado": "aprobada"
+    },
+    {
+      "id": "prueba-p6",
+      "codigo": "P6",
+      "nombre": "Rechazo de SSH administrativo sin TOTP",
+      "comando": "ssh -o BatchMode=yes -o PreferredAuthentications=publickey -i LLAVE_ADMIN admin04@HOST true",
+      "esperado": "La llave por sí sola no permite iniciar sesión como admin04.",
+      "obtenido": "web-04 y bd-04 devolvieron código 255 y Permission denied (keyboard-interactive), después de presentar la llave administrativa.",
+      "evidencia": "evidencias/totp-ssh-04.txt",
+      "control": "IA-2(1)",
+      "estado": "aprobada"
+    },
+    {
+      "id": "prueba-p7",
+      "codigo": "P7",
+      "nombre": "Comando de sudo fuera de los permisos de auditoría",
+      "comando": "sudo -n /usr/bin/id -u como auditor04; correlación de eventos SYSCALL y EXECVE en /var/log/audit/audit.log.",
+      "esperado": "Sudo deniega el comando y auditd registra el intento.",
+      "obtenido": "Sudo denegó el comando en ambos hosts. Los eventos 716 (bd-04) y 766 (web-04) identifican auditor04, el comando y la clave de auditoría uso_sudo_04.",
+      "evidencia": "evidencias/sudo-auditd-04.txt",
+      "control": "AC-6",
+      "estado": "aprobada"
+    },
+    {
       "id": "prueba-p8",
       "codigo": "P8",
       "nombre": "Protección del respaldo con el volumen LUKS cerrado",
@@ -492,12 +584,20 @@
       "impacto": "PostgreSQL quedó fuera de servicio. Se corrigió la IPv4 sin comillas, se inició el clúster y se comprobó P3 desde web-04.",
       "requisito": "RNF-01",
       "control": "SC-7"
+    },
+    {
+      "id": "hallazgo-p2-ipv4-04",
+      "nombre": "bd-04 carece de IPv4 pública",
+      "tipo": "Comportamiento esperado",
+      "impacto": "La consola EC2 muestra bd-04 sin IPv4 pública (evidencias/p2-ec2-bd-04.jpg). Se documentó el aislamiento observado; queda pendiente el escaneo externo literal indicado en P2.",
+      "requisito": "RNF-01",
+      "control": "SC-7"
     }
   ],
   "analisisCIA": {
     "confidencialidad": "PostgreSQL quedó en la subred privada, sin IPv4 pública. P3 confirmó la conexión desde web-04 y P4 confirmó que el intento de salida directa desde bd-04 falló. P8 confirmó que el respaldo queda inaccesible al cerrar LUKS. Controles SC-7 y SC-28.",
     "integridad": "La aplicación valida códigos de inventario únicos. La cuenta de PostgreSQL puede insertar y consultar los registros que necesita, con permisos de borrado y creación de objetos restringidos. La copia conservó su SHA-256 después de volver a montar el volumen cifrado. Controles AC-6 y CP-9.",
-    "disponibilidad": "La continuidad del inventario depende de la disponibilidad de la instancia PostgreSQL. Se contempla un mecanismo de respaldo y recuperación, cuya programación y restauración deben ser verificadas mediante pruebas documentadas. Se identifica como riesgo residual la dependencia de una única instancia. Control CP-9."
+    "disponibilidad": "Se programó el respaldo diario y se probó la restauración en una base separada. La operación del inventario sigue dependiendo de una única instancia PostgreSQL. Control CP-9."
   },
   "riesgosResiduales": [
     {
@@ -511,13 +611,13 @@
       "id": "7ac30029-dc5a-4eac-8fed-dcc21b896fab"
     },
     {
-      "nombre": "Falta de implementación y validación completa de autenticación multifactor TOTP para las cuentas administrativas.",
-      "impacto": "Una llave SSH comprometida podría permitir accesos administrativos no autorizados. Se propone implementar y probar MFA, verificando el rechazo de accesos sin segundo factor. Control IA-2(1).",
+      "nombre": "Dependencia del dispositivo autenticador para el acceso administrativo.",
+      "impacto": "La pérdida del dispositivo podría interrumpir las tareas administrativas. Se propone custodiar los códigos de recuperación y comprobar periódicamente el procedimiento de recuperación. Control IA-2(1).",
       "id": "c5341ec0-f992-4a1e-a5c9-ccb3bfa3dd30"
     }
   ],
   "gobiernoTI": {
-    "identidad": "La cuenta de servicio inv_app_04 se usa exclusivamente para Django. Queda pendiente completar las cuentas funcionales del sistema operativo y el TOTP administrativo.",
+    "identidad": "La cuenta de servicio inv_app_04 se usa exclusivamente para Django. Las cuentas funcionales se verificaron por SSH con ED25519. El grupo administracion04 exige además TOTP en ambas instancias, con un acceso confirmado en cada una. Se retiró el acceso SSH inicial de ubuntu.",
     "acceso": "Los Security Groups y UFW restringen PostgreSQL y SSH de bd-04 al servidor web. La cuenta de aplicación opera con permisos limitados.",
     "monitoreo": "auditd quedó activo en ambas EC2. Se verificaron eventos de uso de sudo y accesos SSH.",
     "continuidad": "La recuperación se probó en una base separada. Una falla del único servidor de base de datos interrumpe temporalmente el inventario.",

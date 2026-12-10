@@ -1,0 +1,41 @@
+=== web-04 | 2026-12-10T00:49:31.2814457-03:00 ===
+uid=1001(admin04) gid=1001(administracion04) groups=1001(administracion04)
+600 admin04 administracion04 /home/admin04/.ssh/authorized_keys
+2770 root administracion04 /srv/ti3062-04/administracion04
+uid=1002(dev04) gid=1002(desarrollo04) groups=1002(desarrollo04)
+600 dev04 desarrollo04 /home/dev04/.ssh/authorized_keys
+2770 root desarrollo04 /srv/ti3062-04/desarrollo04
+uid=1003(auditor04) gid=1003(auditoria04) groups=1003(auditoria04)
+600 auditor04 auditoria04 /home/auditor04/.ssh/authorized_keys
+2770 root auditoria04 /srv/ti3062-04/auditoria04
+/tmp/tmp.jrOz0oBSN5: parsed OK
+Sudoers validado en web-04
+=== bd-04 | 2026-12-10T00:49:34.6181163-03:00 ===
+uid=1001(admin04) gid=1001(administracion04) groups=1001(administracion04)
+600 admin04 administracion04 /home/admin04/.ssh/authorized_keys
+2770 root administracion04 /srv/ti3062-04/administracion04
+uid=1002(dev04) gid=1002(desarrollo04) groups=1002(desarrollo04)
+600 dev04 desarrollo04 /home/dev04/.ssh/authorized_keys
+2770 root desarrollo04 /srv/ti3062-04/desarrollo04
+uid=1003(auditor04) gid=1003(auditoria04) groups=1003(auditoria04)
+600 auditor04 auditoria04 /home/auditor04/.ssh/authorized_keys
+2770 root auditoria04 /srv/ti3062-04/auditoria04
+/tmp/tmp.D1nwZ0VBp7: parsed OK
+Sudoers validado en bd-04
+web-04
+admin04
+0
+web-04
+dev04
+Servicio-activo
+web-04
+auditor04
+-a always,exit -F arch=b64 -S execve,execveat -F path=/usr/lib/cargo/bin/sudo -F key=uso_sudo_04
+-w /etc/passwd -p wa -k identidades_04
+-w /etc/group -p wa -k identidades_04
+-w /etc/sudoers -p wa -k permisos_sudo_04
+-w /etc/sudoers.d -p wa -k permisos_sudo_04
+-w /etc/ssh/sshd_config -p wa -k configuracion_ssh_04
+-w /etc/ssh/sshd_config.d -p wa -k configuracion_ssh_04
+-w /usr/sbin/sshd -p x -k ejecucion_ssh_04
+Sudo-no-autorizado-denegado

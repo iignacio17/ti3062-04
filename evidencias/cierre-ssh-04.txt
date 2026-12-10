@@ -1,0 +1,14 @@
+10.4.2.64 | ubuntu | ubuntu
+10.4.2.64 | dev04 | dev04
+10.4.2.64 | dev04 | dev04
+10.4.2.64 | ubuntu | ubuntu@10.4.2.64: Permission denied (publickey).
+10.4.2.64 | admin04 | admin04@10.4.2.64: Permission denied (keyboard-interactive).
+10.4.2.64 | auditor04 | auditor04
+bd-04: salida de ubuntu validada
+34.206.1.143 | ubuntu | ubuntu
+34.206.1.143 | dev04 | dev04
+34.206.1.143 | dev04 | dev04
+34.206.1.143 | ubuntu | ubuntu@34.206.1.143: Permission denied (publickey).
+34.206.1.143 | admin04 | admin04@34.206.1.143: Permission denied (keyboard-interactive).
+10.4.2.64 | auditor04 | auditor04
+web-04: salida de ubuntu validada

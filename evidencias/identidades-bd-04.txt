@@ -1,0 +1,10 @@
+bd-04
+admin04
+0
+bd-04
+dev04
+PostgreSQL-activo
+bd-04
+auditor04
+Lectura-auditd-permitida
+Sudo-no-autorizado-denegado
